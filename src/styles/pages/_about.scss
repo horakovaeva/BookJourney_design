@@ -1,0 +1,74 @@
+.about {
+  display: grid;
+  gap: 1.75rem;
+  padding-block: 2.5rem;
+
+  @include media-breakpoint-up(md) {
+    padding-block: 3.5rem;
+  }
+
+  &__intro {
+    padding: 1.75rem;
+    background-color: rgba($lilac, 0.4);
+    border-radius: 1.5rem;
+
+    @include media-breakpoint-up(md) {
+      padding: 2.5rem;
+    }
+
+    h1 {
+      max-width: 48rem;
+      margin-top: 0.75rem;
+      font-family: $font-family-poppins;
+      font-size: 1.875rem;
+      font-weight: 600;
+      line-height: 1.375;
+      color: $forest;
+
+      @include media-breakpoint-up(md) {
+        font-size: 2.25rem;
+      }
+    }
+  }
+
+  &__eyebrow {
+    @include text(sm);
+    font-weight: 500;
+    color: $forest;
+  }
+
+  &__idea {
+    background-color: rgba($mint, 0.4);
+  }
+
+  &__features {
+    display: grid;
+    grid-auto-rows: 1fr;
+    gap: 1rem;
+
+    @include media-breakpoint-up(md) {
+      grid-template-columns: 1fr 1fr;
+    }
+
+    li {
+      display: flex;
+      align-items: flex-start;
+      gap: 1rem;
+      height: 100%;
+    }
+
+    p {
+      min-width: 0;
+      @include text(sm, 1.75rem);
+      color: $muted;
+    }
+
+    strong {
+      color: $forest;
+    }
+  }
+
+  &__icon {
+    @include icon-box(2.75rem, 0.75rem);
+  }
+}

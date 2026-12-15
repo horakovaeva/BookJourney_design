@@ -1,0 +1,83 @@
+
+[
+  {
+    "id": 1,
+    "title": "Půlnoční knihovna",
+    "author": "Matt Haig",
+    "isbn": "9788076620433",
+    "color": "#233b5d",
+    "status": "K výměně",
+    "genre": "Beletrie",
+    "description": "Mezi životem a smrtí stojí knihovna plná možností. Nora Seedová v ní poznává životy, které mohla žít, a hledá, co dává smysl tomu jejímu."
+  },
+  {
+    "id": 2,
+    "title": "Tam, kde zpívají raci",
+    "author": "Delia Owens",
+    "isbn": "9788075656242",
+    "color": "#b58b64",
+    "status": "K darování",
+    "genre": "Beletrie",
+    "description": "V osamělých mokřadech Severní Karolíny vyrůstá Kya, kterou lidé znají jako Holku z bažiny. Příběh přírody, touhy po blízkosti a záhadné smrti."
+  },
+  {
+    "id": 3,
+    "title": "Malý princ",
+    "author": "Antoine de Saint-Exupéry",
+    "isbn": "9780156012195",
+    "color": "#eee5cd",
+    "status": "K výměně",
+    "genre": "Klasika",
+    "description": "Malý cestovatel z daleké planetky potkává podivuhodné obyvatele vesmíru a připomíná nám cenu přátelství, lásky a odpovědnosti."
+  },
+  {
+    "id": 4,
+    "title": "Atomové návyky",
+    "author": "James Clear",
+    "isbn": "9781847941831",
+    "color": "#eee9df",
+    "status": "K výměně",
+    "genre": "Osobní rozvoj",
+    "description": "Praktický průvodce drobnými změnami, které se postupně sčítají. James Clear ukazuje, jak si vytvořit dobré návyky a opustit ty neprospěšné."
+  },
+  {
+    "id": 5,
+    "title": "Čtyři dohody",
+    "author": "Don Miguel Ruiz",
+    "isbn": "9781878424310",
+    "color": "#b47446",
+    "status": "K darování",
+    "genre": "Osobní rozvoj",
+    "description": "Čtyři jednoduché zásady inspirované toltéckou moudrostí nabízejí podněty k laskavějšímu vztahu k sobě i ostatním."
+  },
+  {
+    "id": 6,
+    "title": "Neviditelný život Addie LaRue",
+    "author": "V. E. Schwab",
+    "isbn": "9780765387561",
+    "color": "#232829",
+    "status": "K výměně",
+    "genre": "Fantasy",
+    "description": "Addie uzavře dohodu, která jí umožní žít navždy, ale každý na ni okamžitě zapomene. Po staletích potká někoho, kdo si ji pamatuje."
+  },
+  {
+    "id": 7,
+    "title": "Alchymista",
+    "author": "Paulo Coelho",
+    "isbn": "9780061122415",
+    "color": "#dc8635",
+    "status": "K výměně",
+    "genre": "Beletrie",
+    "description": "Mladý pastýř Santiago se vydává za snem o pokladu. Jeho cesta je zároveň vyprávěním o odvaze naslouchat vlastnímu srdci."
+  },
+  {
+    "id": 8,
+    "title": "Hobit",
+    "author": "J. R. R. Tolkien",
+    "isbn": "9780547928227",
+    "color": "#5c755e",
+    "status": "K darování",
+    "genre": "Fantasy",
+    "description": "Bilbo Pytlík opouští pohodlí své nory a vydává se s trpaslíky a čarodějem Gandalfem na dobrodružnou cestu k Osamělé hoře."
+  }
+]

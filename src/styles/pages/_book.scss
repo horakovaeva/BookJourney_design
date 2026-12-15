@@ -1,0 +1,173 @@
+.book-page {
+  padding-block: 2.5rem;
+
+  @include media-breakpoint-up(md) {
+    padding-block: 3.5rem;
+  }
+
+  &__back {
+    display: inline-flex;
+    align-items: center;
+    min-height: 2.75rem;
+    margin-bottom: 1.75rem;
+    @include text(sm);
+    font-weight: 500;
+    color: $forest;
+
+    &:hover {
+      text-decoration: underline;
+    }
+  }
+
+  &__layout {
+    display: grid;
+    gap: 2.25rem;
+
+    @include media-breakpoint-up(md) {
+      grid-template-columns: 1fr 1.6fr;
+    }
+
+    @include media-breakpoint-up(lg) {
+      gap: 3.5rem;
+    }
+  }
+
+  &__stage {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    padding: 2.25rem;
+    background-color: rgba($mint, 0.45);
+    border-radius: 1.5rem;
+
+    .cover {
+      width: 100%;
+      max-width: 230px;
+    }
+  }
+
+  &__info {
+    align-self: center;
+    min-width: 0;
+  }
+
+  &__badge {
+    padding: 0.25rem 0.75rem;
+    @include text(xs);
+    font-weight: 500;
+    color: $forest;
+    background-color: $mint;
+    border-radius: 50rem;
+  }
+
+  h1 {
+    margin-top: 1.25rem;
+    font-family: $font-family-poppins;
+    font-size: 1.875rem;
+    font-weight: 600;
+    line-height: 1.25;
+    color: $forest;
+
+    @include media-breakpoint-up(md) {
+      font-size: 2.25rem;
+    }
+  }
+
+  &__author {
+    margin-top: 0.75rem;
+    @include text(lg);
+    color: $muted;
+  }
+
+  &__meta {
+    margin-top: 1rem;
+    @include text(sm);
+    color: $muted;
+
+    small {
+      @include text(xs);
+    }
+  }
+
+  &__terms {
+    margin-top: 1.5rem;
+    padding: 1.25rem;
+    background-color: rgba($lilac, 0.25);
+    border-radius: 1rem;
+
+    h2 {
+      @include text(sm);
+      font-weight: 600;
+      color: $forest;
+    }
+
+    p {
+      margin-top: 0.5rem;
+      @include text(sm, 1.5rem);
+      color: $muted;
+    }
+  }
+
+  &__actions {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0.75rem;
+    margin-top: 1.5rem;
+  }
+}
+
+.not-found {
+  padding-block: 4rem;
+
+  h1 {
+    font-family: $font-family-poppins;
+    @include text(2xl);
+    color: $forest;
+  }
+}
+
+.edition {
+  margin-top: 1.5rem;
+  padding: 1.25rem;
+  border: 1px solid $line;
+  border-radius: 1rem;
+
+  h2 {
+    @include text(sm);
+    font-weight: 600;
+    color: $forest;
+  }
+
+  dl {
+    display: grid;
+    grid-template-columns: max-content 1fr;
+    gap: 0.25rem 1.25rem;
+    margin: 0.75rem 0 0;
+    @include text(sm, 1.5rem);
+  }
+
+  dt {
+    font-weight: 400;
+    color: $muted;
+  }
+
+  dd {
+    margin: 0;
+    color: $forest;
+  }
+
+  &__note {
+    margin-top: 0.5rem;
+    @include text(sm, 1.5rem);
+    color: $muted;
+  }
+
+  &__link {
+    display: inline-block;
+    margin-top: 0.75rem;
+    @include text(sm);
+    font-weight: 600;
+    color: $forest;
+    text-decoration: underline;
+  }
+}

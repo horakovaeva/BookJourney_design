@@ -1,0 +1,100 @@
+// Barvy BookJourney
+$forest: #294c3d;
+$forest-dark: #172d23;
+$sun: #f5dc88;
+$lilac: #dccfeb;
+$mint: #dde9df;
+$peach: #f2c7b5;
+$cream: #fffcf7;
+$paper: #fffefe;
+$gold: #a18435;
+
+$ink: #343a35;
+$muted: #53604f;
+$muted-2: #62695e;
+$muted-3: #686960;
+
+$line: rgba($forest, 0.1);
+$soft-shadow: 0 4px 24px rgba($forest, 0.016);
+
+// Bootstrap
+$font-family-inter: 'Inter', sans-serif;
+$font-family-poppins: 'Poppins', sans-serif;
+
+$font-family-base: $font-family-inter;
+$body-bg: $paper;
+$body-color: $ink;
+$link-color: $forest;
+$link-hover-color: $forest;
+$link-decoration: none;
+
+$paragraph-margin-bottom: 0;
+$headings-margin-bottom: 0;
+$headings-font-weight: inherit;
+$headings-line-height: inherit;
+
+// stejné zlomy jako v návrhu (md je 800 px)
+$grid-breakpoints: (
+  xs: 0,
+  sm: 640px,
+  md: 800px,
+  lg: 1024px
+);
+$container-max-widths: (
+  sm: 1240px
+);
+
+$enable-rfs: false;
+$enable-dark-mode: false;
+
+// jen vlastní barvy místo výchozí palety Bootstrapu
+$theme-colors: (
+  'primary': $forest,
+  'secondary': $sun,
+  'light': $cream,
+  'dark': $forest-dark
+);
+$enable-smooth-scroll: false;
+
+$btn-padding-y: 0.75rem;
+$btn-padding-x: 1.5rem;
+$btn-font-size: 0.875rem;
+$btn-line-height: 1.25rem;
+$btn-font-weight: 600;
+$btn-border-width: 0;
+$btn-border-radius: 50rem;
+$btn-disabled-opacity: 1;
+$btn-transition: color 0.15s, background-color 0.15s, border-color 0.15s, box-shadow 0.15s, transform 0.15s;
+
+$input-font-size: 0.875rem;
+$input-line-height: 1.5;
+$input-padding-y: 0.65625rem;
+$input-padding-x: 1rem;
+$input-border-color: rgba($forest, 0.25);
+$input-border-radius: 0.75rem;
+$input-focus-border-color: rgba($forest, 0.25);
+$input-focus-box-shadow: 0 0 0 2px $forest;
+$input-transition: none;
+$form-label-margin-bottom: 0.5rem;
+$form-label-font-size: 0.875rem;
+$form-label-font-weight: 500;
+
+$modal-inner-padding: 1.75rem;
+$modal-content-bg: #fffefc;
+$modal-content-border-width: 0;
+$modal-content-border-radius: 1.5rem;
+$modal-content-box-shadow-xs: 0 20px 25px -5px rgba(0, 0, 0, 0.1), 0 8px 10px -6px rgba(0, 0, 0, 0.1);
+$modal-content-box-shadow-sm-up: $modal-content-box-shadow-xs;
+$modal-backdrop-bg: rgba($forest-dark, 0.45);
+$modal-backdrop-opacity: 1;
+$modal-md: 32rem;
+$modal-dialog-margin: 1.25rem;
+$modal-dialog-margin-y-sm-up: 1.25rem;
+
+$dropdown-min-width: 14rem;
+$dropdown-padding-x: 0.5rem;
+$dropdown-padding-y: 0.5rem;
+$dropdown-bg: $paper;
+$dropdown-border-color: rgba($forest, 0.15);
+$dropdown-border-radius: 1rem;
+$dropdown-box-shadow: 0 10px 15px -3px rgba(0, 0, 0, 0.1), 0 4px 6px -4px rgba(0, 0, 0, 0.1);

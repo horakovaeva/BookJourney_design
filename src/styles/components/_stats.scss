@@ -1,0 +1,160 @@
+// sekce „Co právě čteme?“
+.reading {
+  padding-block: 3.5rem;
+  background-color: $paper;
+
+  @include media-breakpoint-up(md) {
+    padding-block: 4rem;
+  }
+
+  &__head {
+    margin-bottom: 2rem;
+
+    p {
+      max-width: 42rem;
+      margin-top: 0.5rem;
+      @include text(sm, 1.5rem);
+      color: $muted-3;
+    }
+  }
+
+  &__grid {
+    display: grid;
+    align-items: stretch;
+    gap: 1.5rem;
+
+    @include media-breakpoint-up(md) {
+      grid-template-columns: 1.6fr 1fr;
+    }
+
+    @include media-breakpoint-up(lg) {
+      gap: 2rem;
+    }
+
+    &--even {
+      @include media-breakpoint-up(md) {
+        grid-template-columns: 1fr 1fr;
+      }
+
+      @include media-breakpoint-up(lg) {
+        gap: 1.5rem;
+      }
+    }
+  }
+
+  &__card {
+    box-shadow: $soft-shadow;
+  }
+
+  &__card-head {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    justify-content: space-between;
+    gap: 0.75rem;
+    margin-bottom: 1.75rem;
+
+    h3 {
+      @include heading(lg);
+    }
+  }
+}
+
+.bars {
+  > li + li {
+    margin-top: 1.25rem;
+  }
+
+  &__label {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 0.75rem;
+    margin-bottom: 0.5rem;
+    @include text(sm);
+
+    span:first-child {
+      font-weight: 500;
+    }
+
+    span:last-child {
+      font-weight: 600;
+      font-variant-numeric: tabular-nums;
+      color: $forest;
+    }
+  }
+
+  &__track {
+    height: 0.875rem;
+    overflow: hidden;
+    background-color: rgba($forest, 0.04);
+    border-radius: 50rem;
+  }
+
+  &__fill {
+    height: 100%;
+    border-radius: inherit;
+  }
+
+  // menší varianta na stránce Ze světa knih
+  &--compact {
+    > li + li {
+      margin-top: 1rem;
+    }
+
+    .bars__label {
+      color: $forest;
+
+      span:first-child {
+        font-weight: 400;
+      }
+    }
+
+    .bars__track {
+      height: 0.75rem;
+    }
+  }
+}
+
+.stat-list {
+  display: grid;
+  min-width: 0;
+  gap: 1rem;
+}
+
+.stat {
+  display: flex;
+  align-items: center;
+  gap: 1.25rem;
+  padding: 1.25rem 1.5rem;
+  border: 1px solid $line;
+  border-radius: 1rem;
+  box-shadow: $soft-shadow;
+
+  @include media-breakpoint-up(lg) {
+    padding-inline: 1.75rem;
+  }
+
+  &__icon {
+    @include icon-box(3.5rem);
+  }
+
+  &__value {
+    font-family: $font-family-poppins;
+    font-size: 1.875rem;
+    font-weight: 600;
+    line-height: 1.25;
+    letter-spacing: -0.025em;
+    color: $forest;
+
+    @include media-breakpoint-up(lg) {
+      font-size: 34px;
+    }
+  }
+
+  &__label {
+    margin-top: 0.25rem;
+    @include text(sm);
+    color: $muted-2;
+  }
+}

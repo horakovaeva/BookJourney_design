@@ -1,0 +1,138 @@
+.account {
+  padding-block: 3rem;
+
+  &--stack {
+    display: grid;
+    gap: 1.75rem;
+  }
+
+  &--prompt {
+    padding-block: 4rem;
+  }
+}
+
+.profile-card {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 1.25rem;
+
+  &__avatar {
+    @include icon-box(5rem, 50%);
+    @include heading(2xl);
+    background-color: $lilac;
+  }
+
+  &__coins {
+    display: flex;
+    align-items: center;
+    gap: 0.5rem;
+    padding: 0.75rem 1.25rem;
+    @include text(sm);
+    font-weight: 600;
+    color: $forest;
+    background-color: $sun;
+    border-radius: 50rem;
+  }
+}
+
+.profile-stats {
+  --bs-gutter-x: 1rem;
+  --bs-gutter-y: 1rem;
+
+  a {
+    display: block;
+    height: 100%;
+
+    &:hover {
+      background-color: rgba($mint, 0.25);
+    }
+  }
+
+  strong {
+    display: block;
+    font-family: $font-family-poppins;
+    @include text(3xl);
+    color: $forest;
+  }
+
+  span {
+    display: block;
+    margin-top: 0.5rem;
+    @include text(sm);
+    color: $muted;
+  }
+}
+
+.offer-list {
+  margin-top: 1rem;
+
+  li {
+    padding-block: 1rem;
+    @include text(sm);
+  }
+
+  li + li {
+    border-top: 1px solid $line;
+  }
+
+  span {
+    display: block;
+    margin-top: 0.25rem;
+    color: $muted;
+  }
+}
+
+.request-list {
+  display: grid;
+  gap: 1rem;
+}
+
+.request {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 1.25rem;
+
+  &__cover {
+    flex-shrink: 0;
+    width: 4rem;
+  }
+
+  &__body {
+    flex: 1;
+    min-width: 0;
+  }
+
+  &__title {
+    @include heading(lg);
+
+    &:hover {
+      text-decoration: underline;
+    }
+  }
+
+  &__state {
+    margin-top: 0.25rem;
+    @include text(sm);
+    color: $muted;
+  }
+
+  &__date {
+    margin-top: 0.5rem;
+    @include text(xs);
+    color: $muted-2;
+  }
+}
+
+.exchanges__intro {
+  margin-bottom: 1.75rem;
+}
+
+.exchanges__cta {
+  margin-top: 1.25rem;
+}
+
+.request__cover {
+  display: block;
+}

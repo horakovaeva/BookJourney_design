@@ -1,0 +1,127 @@
+// Skládací displeje (např. Galaxy Z Fold, Surface Duo)
+//
+// Když je aplikace roztažená přes oba displeje se svislým ohybem uprostřed,
+// prohlížeč hlásí `horizontal-viewport-segments: 2` a polohu ohybu v env(viewport-segment-*).
+// Datová sekce se pak rozdělí na dva panely: vlevo přehled/seznam, vpravo detail,
+// a nic se nevykreslí do ohybu.
+//
+// Pro ukázku bez skládacího zařízení: přidej do adresy ?skladaci=1 (třída .fold-preview na <html>).
+
+:root {
+  --hinge: calc(env(viewport-segment-left 1 0, 50vw) - env(viewport-segment-right 0 0, 50vw));
+}
+
+.fold-preview {
+  --hinge: 1.5rem;
+
+  // simulovaný ohyb
+  body::after {
+    content: '';
+    position: fixed;
+    top: 0;
+    bottom: 0;
+    left: calc(50% - var(--hinge) / 2);
+    z-index: 2000;
+    width: var(--hinge);
+    background: linear-gradient(90deg, #1b1b1b, #3a3a3a 50%, #1b1b1b);
+    pointer-events: none;
+  }
+}
+
+@mixin dual-pane {
+  @media (horizontal-viewport-segments: 2) {
+    @content;
+  }
+
+  .fold-preview & {
+    @content;
+  }
+}
+
+// mezera mezi panely = šířka ohybu + okraje na obou stranách
+$pane-gap: calc(var(--hinge) + 2.5rem);
+
+.data-grid,
+.data-search-layout,
+.data-book__layout,
+.reco-list,
+.author-grid {
+  @include dual-pane {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    column-gap: $pane-gap;
+  }
+}
+
+.data-grid__wide {
+  @include dual-pane {
+    grid-column: auto;
+  }
+}
+
+.data-hero,
+.data-head__row {
+  @include dual-pane {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    column-gap: $pane-gap;
+  }
+}
+
+.data-kpis,
+.data-tools {
+  @include dual-pane {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    column-gap: $pane-gap;
+  }
+}
+
+// srovnání: každá kniha na svém displeji, „vs“ schované v ohybu
+.compare {
+  @include dual-pane {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    column-gap: $pane-gap;
+  }
+
+  &__vs {
+    @include dual-pane {
+      display: none;
+    }
+  }
+}
+
+// detail knihy: obálka a akce vlevo, údaje vpravo
+.data-book__side .cover {
+  @include dual-pane {
+    max-width: 18rem;
+  }
+}
+
+// Ohyb vodorovně (poloha „notebook“): horní displej ukazuje obsah,
+// spodní slouží jako ovládání. Podmenu sekce se přilepí ke spodnímu displeji.
+@media (vertical-viewport-segments: 2) {
+  .data-nav {
+    position: fixed;
+    right: 0;
+    bottom: 0;
+    left: 0;
+    z-index: 1000;
+    justify-content: center;
+    margin: 0;
+    padding: 1rem;
+    background-color: $paper;
+    border-top: 1px solid $line;
+  }
+
+  .data-section {
+    padding-bottom: calc(100vh - env(viewport-segment-bottom 0 0, 50vh));
+  }
+}
+
+// podmenu se vejde na levý displej a zalomí se, aby žádná položka nebyla v ohybu
+.data-nav {
+  @include dual-pane {
+    flex-wrap: wrap;
+    max-width: calc(50% - var(--hinge) / 2 - 1.25rem);
+    overflow: visible;
+  }
+}

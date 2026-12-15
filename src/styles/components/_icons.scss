@@ -1,0 +1,16 @@
+.icon {
+  flex-shrink: 0;
+  width: 1.25rem;
+  height: 1.25rem;
+  fill: none;
+  stroke: currentColor;
+  stroke-width: 1.6;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+}
+
+.icon-sm { width: 1rem; height: 1rem; }
+.icon-xs { width: 0.875rem; height: 0.875rem; }
+.icon-md { width: 1.5rem; height: 1.5rem; }
+.icon-lg { width: 2.25rem; height: 2.25rem; }
+.icon-xl { width: 2.5rem; height: 2.5rem; }

@@ -1,0 +1,43 @@
+@use 'sass:math';
+
+// velikosti písma a výšky řádků používané v celém webu
+$type-scale: (
+  xs: (0.75rem, 1rem),
+  sm: (0.875rem, 1.25rem),
+  base: (1rem, 1.5rem),
+  lg: (1.125rem, 1.75rem),
+  xl: (1.25rem, 1.75rem),
+  2xl: (1.5rem, 2rem),
+  3xl: (1.875rem, 2.25rem),
+  4xl: (2.25rem, 2.5rem)
+);
+
+@mixin text($size, $line-height: null) {
+  $pair: map-get($type-scale, $size);
+  font-size: nth($pair, 1);
+  // výška řádku jako poměr, aby seděla i při změně velikosti písma
+  line-height: if($line-height, $line-height, math.div(nth($pair, 2), nth($pair, 1)));
+}
+
+@mixin heading($size: 2xl) {
+  @include text($size);
+  font-family: $font-family-poppins;
+  font-weight: 600;
+  color: $forest;
+}
+
+@mixin icon-box($size, $radius: 1rem) {
+  display: flex;
+  flex-shrink: 0;
+  align-items: center;
+  justify-content: center;
+  width: $size;
+  height: $size;
+  border-radius: $radius;
+  color: $forest;
+}
+
+@mixin ring {
+  outline: none;
+  box-shadow: 0 0 0 2px currentColor;
+}

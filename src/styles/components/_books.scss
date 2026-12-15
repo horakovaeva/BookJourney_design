@@ -1,0 +1,247 @@
+.cover {
+  position: relative;
+  overflow: hidden;
+  aspect-ratio: 0.66;
+  border-radius: 0 0.375rem 0.375rem 0;
+  box-shadow: 5px 8px 14px rgba(#26372b, 0.14);
+
+  img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+  }
+
+  // hřbet knihy
+  &::after {
+    content: '';
+    position: absolute;
+    inset: 0 auto 0 0.25rem;
+    width: 1px;
+    background-color: rgba(#fff, 0.3);
+    pointer-events: none;
+  }
+
+  &__fallback {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: space-between;
+    height: 100%;
+    padding: 1rem;
+    text-align: center;
+  }
+
+  &__author {
+    @include text(xs);
+    text-transform: uppercase;
+    letter-spacing: 0.1em;
+  }
+
+  &__title {
+    font-family: $font-family-poppins;
+    @include text(xl);
+  }
+
+  &__brand {
+    @include text(xs);
+    letter-spacing: 0.2em;
+  }
+}
+
+.section-head {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: flex-end;
+  justify-content: space-between;
+  gap: 0.75rem;
+  margin-bottom: 1.75rem;
+
+  p {
+    margin-top: 0.5rem;
+    @include text(sm);
+    color: $muted-3;
+  }
+}
+
+.section-title {
+  @include heading(2xl);
+  letter-spacing: -0.025em;
+
+  @include media-breakpoint-up(md) {
+    font-size: 29px;
+  }
+}
+
+.book-grid {
+  --bs-gutter-x: 1.25rem;
+  --bs-gutter-y: 2rem;
+
+  @include media-breakpoint-up(md) {
+    --bs-gutter-x: 1.75rem;
+  }
+}
+
+.book-card {
+  &__shelf {
+    position: relative;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    height: 255px;
+    border-radius: 1rem;
+    transition: transform 0.3s;
+  }
+
+  &__tone-1 { background-color: #f0eee8; }
+  &__tone-2 { background-color: #f0e8e1; }
+  &__tone-3 { background-color: #e8ecdc; }
+  &__tone-4 { background-color: #eee9f2; }
+
+  &__cover {
+    display: block;
+    width: 136px;
+    height: 205px;
+    transition: transform 0.3s;
+
+    .cover {
+      width: 100%;
+      height: 100%;
+    }
+  }
+
+  &:hover &__shelf { transform: translateY(-0.25rem); }
+  &:hover &__cover { transform: rotate(-3deg); }
+
+  &__fav {
+    position: absolute;
+    top: 0.5rem;
+    right: 0.5rem;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    width: 2.75rem;
+    height: 2.75rem;
+    color: $forest;
+    background-color: $cream;
+    border-radius: 50%;
+    transition: background-color 0.15s;
+
+    &:hover {
+      background-color: $sun;
+    }
+
+    .icon {
+      width: 19px;
+      height: 19px;
+    }
+
+    &.is-saved {
+      color: #984d46;
+
+      .icon {
+        fill: $peach;
+      }
+    }
+  }
+
+  &__body {
+    padding-top: 1rem;
+  }
+
+  &__title {
+    display: block;
+    min-height: 2rem;
+    margin-top: 0.5rem;
+    font-family: $font-family-poppins;
+    font-size: 17px;
+    font-weight: 600;
+    line-height: 1.375;
+    color: $forest;
+    text-align: left;
+
+    &:hover {
+      text-decoration: underline;
+    }
+  }
+
+  &__author {
+    margin-top: 0.25rem;
+    @include text(sm);
+    color: #65665e;
+  }
+}
+
+.status-pill {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.375rem;
+  padding: 0.25rem 0.625rem;
+  @include text(xs);
+  font-weight: 500;
+  color: $forest;
+  background-color: #e6eee5;
+  border-radius: 50rem;
+
+  &::before {
+    content: '';
+    width: 0.375rem;
+    height: 0.375rem;
+    background-color: #52775a;
+    border-radius: 50%;
+  }
+
+  &--gift {
+    background-color: #eee6f5;
+  }
+}
+
+.empty-state {
+  padding: 2.5rem;
+  text-align: center;
+  background-color: $mint;
+  border-radius: 1rem;
+
+  h3 {
+    font-family: $font-family-poppins;
+    @include text(xl);
+  }
+
+  p {
+    margin-top: 0.5rem;
+    @include text(sm);
+  }
+}
+
+.catalog {
+  min-height: 550px;
+  padding-block: 3rem;
+
+  &__toolbar {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    justify-content: space-between;
+    gap: 1rem;
+    margin-bottom: 2rem;
+
+    p {
+      @include text(sm);
+      color: #596153;
+    }
+  }
+
+  &__filter {
+    min-height: 2.75rem;
+    padding-inline: 1.25rem;
+    @include text(sm);
+    color: inherit;
+    background-color: transparent;
+    border: 1px solid rgba($forest, 0.2);
+    border-radius: 50rem;
+  }
+}
+
+.empty-state .btn,
+.success-box .btn {
+  margin-top: 1.25rem;
+}

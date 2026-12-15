@@ -1,0 +1,1294 @@
+// Sekce „Knihy v číslech“ (datová sada goodbooks-10k)
+
+.data-section {
+  padding-top: 1.5rem;
+  padding-bottom: 6rem;
+
+  @include media-breakpoint-up(md) {
+    padding-top: 2rem;
+  }
+}
+
+// podmenu sekce – vodorovně posuvné na mobilu
+.data-nav {
+  display: flex;
+  gap: 0.5rem;
+  margin-bottom: 2rem;
+  padding-bottom: 0.25rem;
+  overflow-x: auto;
+  scrollbar-width: none;
+
+  a {
+    flex-shrink: 0;
+    padding: 0.5rem 1rem;
+    @include text(sm);
+    color: $forest;
+    white-space: nowrap;
+    border: 1px solid $line;
+    border-radius: 50rem;
+
+    &:hover {
+      background-color: rgba($mint, 0.5);
+    }
+
+    &.active {
+      font-weight: 600;
+      background-color: $mint;
+      border-color: transparent;
+    }
+  }
+}
+
+// načítání, chyba, prázdný stav
+.data-state {
+  max-width: 34rem;
+  margin: 3rem auto;
+  text-align: center;
+
+  &__icon {
+    @include icon-box(3.5rem);
+    margin: 0 auto 1.25rem;
+  }
+
+  h1, h2 {
+    @include heading(2xl);
+  }
+
+  p {
+    margin-top: 0.75rem;
+    @include text(sm, 1.5rem);
+    color: $muted-2;
+  }
+
+  &__bar {
+    height: 0.5rem;
+    margin-top: 1.5rem;
+    overflow: hidden;
+    background-color: rgba($forest, 0.06);
+    border-radius: 50rem;
+
+    span {
+      display: block;
+      width: 40%;
+      height: 100%;
+      background-color: $lilac;
+      border-radius: inherit;
+      animation: data-loading 1.2s ease-in-out infinite;
+    }
+  }
+}
+
+@keyframes data-loading {
+  from { transform: translateX(-100%); }
+  to { transform: translateX(250%); }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .data-state__bar span { animation: none; width: 100%; }
+}
+
+// úvod přehledu
+.data-hero {
+  display: grid;
+  gap: 1.5rem;
+  align-items: end;
+  margin-bottom: 2rem;
+  padding: 2rem 1.5rem;
+  background-color: rgba($lilac, 0.3);
+  border-radius: 1.5rem;
+
+  @include media-breakpoint-up(md) {
+    grid-template-columns: 1.4fr 1fr;
+    padding: 2.5rem;
+  }
+
+  h1 {
+    margin-top: 0.75rem;
+    font-family: $font-family-poppins;
+    font-size: 2.25rem;
+    font-weight: 600;
+    line-height: 1.15;
+    color: $forest;
+
+    @include media-breakpoint-up(md) {
+      font-size: 3rem;
+    }
+  }
+
+  p {
+    max-width: 36rem;
+    margin-top: 0.75rem;
+    @include text(base, 1.6);
+    color: $muted;
+  }
+}
+
+.data-search.search {
+  order: 0;
+  margin-left: 0;
+  background-color: #fff;
+}
+
+.data-kpis {
+  display: grid;
+  gap: 1rem;
+  margin-bottom: 1.5rem;
+
+  @include media-breakpoint-up(md) {
+    grid-template-columns: repeat(3, 1fr);
+  }
+}
+
+.data-grid {
+  display: grid;
+  gap: 1.5rem;
+
+  @include media-breakpoint-up(lg) {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+
+  &__wide {
+    @include media-breakpoint-up(lg) {
+      grid-column: 1 / -1;
+    }
+  }
+}
+
+.data-stack {
+  display: grid;
+  gap: 1.5rem;
+  align-content: start;
+}
+
+// nadpis podstránek
+.data-head {
+  margin-bottom: 1.75rem;
+
+  &__crumbs {
+    margin-bottom: 0.75rem;
+    @include text(xs);
+    color: $muted-2;
+
+    a:hover {
+      text-decoration: underline;
+    }
+  }
+
+  &__row {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: flex-end;
+    justify-content: space-between;
+    gap: 1rem;
+
+    > div:first-child {
+      max-width: 42rem;
+    }
+
+    .data-search {
+      flex: 0 1 22rem;
+    }
+  }
+
+  h1 {
+    font-family: $font-family-poppins;
+    font-size: 1.875rem;
+    font-weight: 600;
+    line-height: 1.2;
+    color: $forest;
+
+    @include media-breakpoint-up(md) {
+      font-size: 2.25rem;
+    }
+  }
+
+  p {
+    margin-top: 0.5rem;
+    @include text(sm, 1.5rem);
+    color: $muted-3;
+  }
+}
+
+.data-tabs {
+  display: flex;
+  gap: 1.5rem;
+  margin-bottom: 1.5rem;
+  overflow-x: auto;
+  border-bottom: 1px solid $line;
+
+  a {
+    flex-shrink: 0;
+    padding-block: 0.75rem;
+    @include text(sm);
+    color: $muted;
+    border-bottom: 2px solid transparent;
+
+    &.active {
+      font-weight: 600;
+      color: $forest;
+      border-color: $forest;
+    }
+  }
+}
+
+.segmented {
+  display: inline-flex;
+  flex-wrap: wrap;
+  gap: 0.25rem;
+  padding: 0.25rem;
+  background-color: rgba($forest, 0.05);
+  border-radius: 50rem;
+
+  button {
+    min-height: 2.25rem;
+    padding-inline: 1rem;
+    @include text(sm);
+    color: $muted;
+    border-radius: 50rem;
+
+    &[aria-pressed='true'] {
+      font-weight: 600;
+      color: $forest;
+      background-color: #fff;
+      box-shadow: 0 1px 3px rgba($forest, 0.15);
+    }
+  }
+}
+
+.data-toolbar {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 1rem;
+  align-items: center;
+  justify-content: space-between;
+  margin-bottom: 1.5rem;
+
+  .form-control {
+    max-width: 20rem;
+  }
+}
+
+.mini-stats {
+  display: grid;
+  grid-template-columns: repeat(2, 1fr);
+  gap: 1rem;
+  margin-bottom: 1.5rem;
+
+  @include media-breakpoint-up(md) {
+    grid-template-columns: repeat(auto-fit, minmax(10rem, 1fr));
+  }
+
+  > div {
+    padding: 1rem 1.25rem;
+    border: 1px solid $line;
+    border-radius: 1rem;
+  }
+
+  dt {
+    @include text(xs);
+    font-weight: 400;
+    color: $muted-2;
+  }
+
+  dd {
+    margin: 0.25rem 0 0;
+    font-family: $font-family-poppins;
+    @include text(xl);
+    font-weight: 600;
+    color: $forest;
+  }
+}
+
+// ---------------------------------------------------------------- grafy
+
+.stars {
+  font-weight: 600;
+  color: $forest;
+  white-space: nowrap;
+
+  span {
+    color: $gold;
+  }
+}
+
+.star-chart {
+  margin: 0;
+
+  li {
+    display: grid;
+    grid-template-columns: 2.25rem 1fr 5.5rem;
+    gap: 0.75rem;
+    align-items: center;
+
+    + li {
+      margin-top: 0.75rem;
+    }
+  }
+
+  &__label {
+    @include text(sm);
+    font-weight: 500;
+    color: $forest;
+  }
+
+  &__track {
+    height: 0.875rem;
+    overflow: hidden;
+    background-color: rgba($forest, 0.04);
+    border-radius: 50rem;
+  }
+
+  &__fill {
+    display: block;
+    height: 100%;
+    background-color: $sun;
+    border-radius: inherit;
+
+    &.is-love { background-color: $lilac; }
+    &.is-hate { background-color: $peach; }
+  }
+
+  &__value {
+    @include text(sm);
+    font-weight: 600;
+    font-variant-numeric: tabular-nums;
+    color: $forest;
+    text-align: right;
+
+    small {
+      display: block;
+      @include text(xs);
+      font-weight: 400;
+      color: $muted-2;
+    }
+  }
+}
+
+.columns {
+  margin: 0;
+
+  &__plot {
+    display: flex;
+    gap: 2px;
+    align-items: flex-end;
+    height: 13rem;
+    border-bottom: 1px solid rgba($forest, 0.2);
+  }
+
+  &__col {
+    position: relative;
+    display: flex;
+    flex: 1;
+    align-items: flex-end;
+    height: 100%;
+    border-radius: 0.25rem 0.25rem 0 0;
+    cursor: default;
+
+    &:is(a) {
+      cursor: pointer;
+    }
+
+    &:hover .columns__bar,
+    &:focus-visible .columns__bar {
+      background-color: $forest;
+    }
+  }
+
+  &__bar {
+    width: 100%;
+    background-color: $lilac;
+    border-radius: 0.25rem 0.25rem 0 0;
+    transition: background-color 0.15s;
+
+    &.is-highlight {
+      background-color: #b6a2d1;
+    }
+  }
+
+  &__tip {
+    position: absolute;
+    bottom: calc(100% + 0.5rem);
+    left: 50%;
+    z-index: 2;
+    width: max-content;
+    max-width: 14rem;
+    padding: 0.375rem 0.625rem;
+    @include text(xs);
+    color: $cream;
+    background-color: $forest-dark;
+    border-radius: 0.5rem;
+    transform: translateX(-50%);
+    pointer-events: none;
+  }
+
+  // bublina se drží nad sloupcem, u krajních sloupců ji posuneme dovnitř
+  &__col:first-child .columns__tip { left: 0; transform: none; }
+  &__col:last-child .columns__tip { right: 0; left: auto; transform: none; }
+
+  &__axis {
+    display: flex;
+    gap: 2px;
+    margin-top: 0.5rem;
+
+    span {
+      flex: 1;
+      min-width: 0;
+      overflow: hidden;
+      @include text(xs);
+      font-size: 0.6875rem;
+      color: $muted-2;
+      text-align: center;
+      white-space: nowrap;
+    }
+  }
+}
+
+.bars--links a {
+  display: block;
+  color: inherit;
+
+  &:hover .bars__label span:first-child {
+    text-decoration: underline;
+  }
+}
+
+// ---------------------------------------------------------------- seznamy knih
+
+.data-cover {
+  &--sm {
+    flex-shrink: 0;
+    width: 2.75rem;
+    border-radius: 0 0.25rem 0.25rem 0;
+    box-shadow: 2px 3px 6px rgba(#26372b, 0.14);
+
+    .cover__fallback {
+      padding: 0.25rem;
+      color: $cream;
+    }
+
+    .cover__title {
+      font-size: 0.4375rem;
+      line-height: 1.2;
+      overflow: hidden;
+    }
+  }
+
+  .cover__fallback {
+    color: $cream;
+  }
+}
+
+.book-list {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  gap: 0.25rem;
+}
+
+.book-row a {
+  // na mobilu jdou čísla pod název, od sm vedle něj
+  display: grid;
+  grid-template-areas: 'place cover text' 'place cover nums';
+  grid-template-columns: auto auto minmax(0, 1fr);
+  column-gap: 0.875rem;
+  align-items: center;
+
+  @include media-breakpoint-up(sm) {
+    display: flex;
+    gap: 1rem;
+  }
+
+  > .cover { grid-area: cover; }
+  padding: 0.5rem;
+  color: $forest;
+  border-radius: 0.75rem;
+
+  &:hover {
+    background-color: rgba($mint, 0.45);
+  }
+}
+
+.book-row {
+  &__place {
+    grid-area: place;
+    flex-shrink: 0;
+    width: 2rem;
+    @include text(sm);
+    font-weight: 600;
+    color: $muted-2;
+    text-align: center;
+
+    &.is-top {
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      height: 2rem;
+      color: $forest;
+      background-color: $sun;
+      border-radius: 50%;
+    }
+  }
+
+  &__text {
+    grid-area: text;
+    align-self: end;
+    flex: 1;
+    min-width: 0;
+
+    @include media-breakpoint-up(sm) {
+      align-self: center;
+    }
+
+    // na mobilu název klidně na dva řádky, na širších displejích na jeden
+    strong {
+      display: -webkit-box;
+      overflow: hidden;
+      @include text(sm);
+      font-weight: 600;
+      -webkit-box-orient: vertical;
+      -webkit-line-clamp: 2;
+
+      @include media-breakpoint-up(sm) {
+        display: block;
+        text-overflow: ellipsis;
+        white-space: nowrap;
+      }
+    }
+
+    span {
+      display: block;
+      margin-top: 0.125rem;
+      overflow: hidden;
+      @include text(xs);
+      color: $muted-2;
+      text-overflow: ellipsis;
+      white-space: nowrap;
+    }
+  }
+
+  &__numbers {
+    grid-area: nums;
+    align-self: start;
+    flex-shrink: 0;
+    margin-top: 0.25rem;
+    @include text(xs);
+
+    @include media-breakpoint-up(sm) {
+      align-self: center;
+      margin-top: 0;
+      @include text(sm);
+      text-align: right;
+    }
+
+    small {
+      margin-left: 0.5rem;
+      @include text(xs);
+      color: $muted-2;
+
+      @include media-breakpoint-up(sm) {
+        display: block;
+        margin-left: 0;
+      }
+    }
+  }
+}
+
+.insights {
+  margin-top: 1.25rem;
+}
+
+.insights li {
+  @include text(sm, 1.5rem);
+  color: $muted;
+
+  + li {
+    margin-top: 1rem;
+  }
+
+  strong {
+    color: $forest;
+  }
+}
+
+.data-tools {
+  display: grid;
+  gap: 1.25rem;
+  margin-top: 2.5rem;
+
+  @include media-breakpoint-up(md) {
+    grid-template-columns: repeat(3, 1fr);
+  }
+}
+
+.data-tool {
+  display: block;
+  height: 100%;
+  padding: 1.5rem;
+  color: inherit;
+  border: 1px solid $line;
+  border-radius: 1rem;
+  transition: transform 0.15s;
+
+  &:hover {
+    transform: translateY(-2px);
+    background-color: rgba($mint, 0.25);
+  }
+
+  .fact__icon {
+    @include icon-box(2.5rem, 0.75rem);
+    margin-bottom: 1rem;
+  }
+
+  h3 {
+    @include heading(base);
+  }
+
+  p {
+    margin-top: 0.5rem;
+    @include text(sm, 1.5rem);
+    color: $muted-2;
+  }
+}
+
+.tag-list {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.5rem;
+
+  a.chip:hover {
+    background-color: $mint;
+  }
+}
+
+.name-list li {
+  display: flex;
+  justify-content: space-between;
+  gap: 1rem;
+  padding-block: 0.625rem;
+  @include text(sm);
+  border-bottom: 1px solid $line;
+
+  a {
+    min-width: 0;
+    font-weight: 500;
+
+    &:hover {
+      text-decoration: underline;
+    }
+  }
+
+  span {
+    flex-shrink: 0;
+    color: $muted-2;
+  }
+}
+
+.genre-cards {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(13rem, 1fr));
+  gap: 0.75rem;
+  align-content: start;
+}
+
+.genre-card {
+  display: grid;
+  gap: 0.25rem;
+  padding: 1rem 1.25rem;
+  color: $forest;
+  border: 1px solid $line;
+  border-radius: 1rem;
+
+  &:hover {
+    background-color: rgba($mint, 0.4);
+  }
+
+  &__dot {
+    width: 0.75rem;
+    height: 0.75rem;
+    margin-bottom: 0.25rem;
+    border-radius: 50%;
+  }
+
+  strong {
+    @include text(base);
+  }
+
+  span, small {
+    @include text(xs);
+    color: $muted-2;
+  }
+
+  small {
+    overflow: hidden;
+    text-overflow: ellipsis;
+    white-space: nowrap;
+  }
+}
+
+.author-grid {
+  display: grid;
+  gap: 0.75rem;
+
+  @include media-breakpoint-up(md) {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+
+  @include media-breakpoint-up(lg) {
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+  }
+}
+
+.author-card {
+  display: flex;
+  gap: 1rem;
+  align-items: center;
+  height: 100%;
+  padding: 1rem;
+  color: $forest;
+  border: 1px solid $line;
+  border-radius: 1rem;
+
+  &:hover {
+    background-color: rgba($mint, 0.4);
+  }
+
+  &__initials {
+    @include icon-box(3rem, 50%);
+    font-family: $font-family-poppins;
+    font-weight: 600;
+    background-color: $lilac;
+  }
+
+  &__text {
+    > * {
+      display: block;
+      overflow: hidden;
+      text-overflow: ellipsis;
+      white-space: nowrap;
+    }
+
+    strong { @include text(sm); font-weight: 600; }
+    span { margin-top: 0.125rem; @include text(xs); color: $muted; }
+    small { margin-top: 0.125rem; @include text(xs); color: $muted-2; }
+  }
+}
+
+.career {
+  max-height: 30rem;
+  overflow-y: auto;
+
+  li {
+    display: grid;
+    grid-template-columns: 3.5rem 2rem 1fr;
+    align-items: center;
+    padding-block: 0.375rem;
+    @include text(sm);
+  }
+
+  &__year {
+    font-variant-numeric: tabular-nums;
+    color: $muted-2;
+  }
+
+  &__dot {
+    justify-self: center;
+    width: var(--size);
+    height: var(--size);
+    background-color: $lilac;
+    border: 2px solid #fff;
+    border-radius: 50%;
+    box-shadow: 0 0 0 1px rgba($forest, 0.2);
+  }
+
+  a {
+    min-width: 0;
+    overflow: hidden;
+    color: $forest;
+    text-overflow: ellipsis;
+    white-space: nowrap;
+
+    &:hover { text-decoration: underline; }
+  }
+}
+
+.data-table {
+  width: 100%;
+  @include text(sm);
+  border-collapse: collapse;
+
+  th, td {
+    padding: 0.625rem 0.5rem;
+    vertical-align: middle;
+    text-align: left;
+    border-bottom: 1px solid $line;
+  }
+
+  thead th {
+    @include text(xs);
+    font-weight: 500;
+    color: $muted-2;
+  }
+
+  tbody th {
+    font-weight: 500;
+  }
+
+  td:not(:last-child) {
+    white-space: nowrap;
+  }
+
+  a {
+    color: $forest;
+
+    &:hover { text-decoration: underline; }
+  }
+
+  td.is-win {
+    font-weight: 700;
+    color: $forest;
+    background-color: rgba($sun, 0.35);
+  }
+}
+
+.pager {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 1rem;
+  align-items: center;
+  justify-content: center;
+  margin-top: 1.5rem;
+  @include text(sm);
+  color: $muted-2;
+
+  .btn:disabled {
+    opacity: 0.4;
+  }
+}
+
+// ---------------------------------------------------------------- detail knihy
+
+.data-book.book-page {
+  padding-block: 0;
+
+  h1 {
+    margin-top: 1rem;
+  }
+}
+
+.data-book {
+  &__layout {
+    display: grid;
+    gap: 2rem;
+
+    @include media-breakpoint-up(md) {
+      grid-template-columns: 16rem 1fr;
+    }
+
+    @include media-breakpoint-up(lg) {
+      gap: 3rem;
+    }
+  }
+
+  &__side {
+    .cover {
+      max-width: 11rem;
+      margin-inline: auto;
+
+      @include media-breakpoint-up(md) {
+        max-width: 14rem;
+      }
+    }
+  }
+
+  &__actions {
+    display: grid;
+    gap: 0.5rem;
+    margin-top: 1.5rem;
+
+    .btn-plain {
+      justify-content: flex-start;
+      padding-inline: 0.75rem;
+    }
+  }
+
+  &__main {
+    min-width: 0;
+  }
+
+  &__numbers {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 2rem;
+    margin-top: 1.5rem;
+
+    strong {
+      display: block;
+      font-family: $font-family-poppins;
+      @include text(2xl);
+      color: $forest;
+    }
+
+    span {
+      @include text(xs);
+      color: $muted-2;
+    }
+  }
+
+  &__similar {
+    margin-top: 3rem;
+
+    .cover-grid {
+      margin-top: 1.25rem;
+    }
+  }
+}
+
+.work-info {
+  h2 small {
+    font-weight: 400;
+    color: $muted-2;
+  }
+
+  &__text {
+    white-space: pre-line;
+  }
+}
+
+.cover-grid {
+  display: grid;
+  grid-template-columns: repeat(2, 1fr);
+  gap: 1.25rem;
+
+  @include media-breakpoint-up(sm) {
+    grid-template-columns: repeat(3, 1fr);
+  }
+
+  @include media-breakpoint-up(lg) {
+    grid-template-columns: repeat(6, 1fr);
+  }
+
+  a {
+    display: block;
+    color: $forest;
+
+    &:hover > strong { text-decoration: underline; }
+  }
+
+  a > strong {
+    display: block;
+    margin-top: 0.75rem;
+    @include text(sm);
+    font-weight: 600;
+  }
+
+  a > span {
+    @include text(xs);
+    color: $muted-2;
+  }
+}
+
+// ---------------------------------------------------------------- hledání a srovnání
+
+.data-search-layout {
+  display: grid;
+  gap: 1.5rem;
+  align-items: start;
+
+  @include media-breakpoint-up(lg) {
+    grid-template-columns: 16rem 1fr;
+  }
+
+  fieldset {
+    margin: 0;
+    padding: 0;
+    border: 0;
+  }
+}
+
+.picker {
+  position: relative;
+
+  &__list {
+    position: absolute;
+    top: 100%;
+    right: 0;
+    left: 0;
+    z-index: 5;
+    margin-top: 0.25rem;
+    padding: 0.375rem;
+    background-color: #fff;
+    border: 1px solid $line;
+    border-radius: 0.75rem;
+    box-shadow: 0 10px 15px -3px rgba(0, 0, 0, 0.1);
+
+    button {
+      display: block;
+      width: 100%;
+      padding: 0.5rem 0.75rem;
+      @include text(sm);
+      text-align: left;
+      border-radius: 0.5rem;
+
+      &:hover, &:focus-visible { background-color: $mint; }
+    }
+
+    span { color: $muted-2; }
+  }
+}
+
+.compare {
+  display: grid;
+  gap: 1rem;
+  align-items: center;
+
+  @include media-breakpoint-up(md) {
+    grid-template-columns: 1fr auto 1fr;
+  }
+
+  &__book, &__empty {
+    min-height: 10rem;
+    padding: 1.25rem;
+    border: 1px solid $line;
+    border-radius: 1.25rem;
+  }
+
+  &__book {
+    display: flex;
+    gap: 1.25rem;
+    align-items: center;
+
+    .cover {
+      flex-shrink: 0;
+      width: 5.5rem;
+    }
+
+    p {
+      margin-top: 0.25rem;
+      @include text(sm);
+      color: $muted-2;
+    }
+  }
+
+  &__title {
+    @include heading(lg);
+
+    &:hover { text-decoration: underline; }
+  }
+
+  &__empty {
+    display: flex;
+    align-items: center;
+    background-color: rgba($mint, 0.3);
+
+    .picker { width: 100%; }
+  }
+
+  &__vs {
+    justify-self: center;
+    @include icon-box(3rem, 50%);
+    font-family: $font-family-poppins;
+    font-weight: 600;
+    background-color: $sun;
+  }
+}
+
+// ---------------------------------------------------------------- průvodce doporučením
+
+.wizard-steps {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.5rem 1.5rem;
+  margin-bottom: 1.5rem;
+
+  li {
+    display: flex;
+    gap: 0.5rem;
+    align-items: center;
+    @include text(sm);
+    color: $muted-2;
+
+    span {
+      @include icon-box(1.75rem, 50%);
+      @include text(xs);
+      font-weight: 600;
+      border: 1px solid rgba($forest, 0.25);
+    }
+
+    &.is-current {
+      font-weight: 600;
+      color: $forest;
+
+      span { background-color: $sun; border-color: transparent; }
+    }
+
+    &.is-done span {
+      background-color: $mint;
+      border-color: transparent;
+    }
+  }
+}
+
+.wizard {
+  .panel-title {
+    margin-bottom: 1.5rem;
+  }
+
+  &__nav {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0.75rem;
+    justify-content: space-between;
+    margin-top: 2rem;
+  }
+}
+
+.choice-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(8.5rem, 1fr));
+  gap: 0.75rem;
+
+  &--wide {
+    grid-template-columns: repeat(auto-fill, minmax(14rem, 1fr));
+  }
+}
+
+.choice {
+  display: grid;
+  gap: 0.375rem;
+  padding: 1.25rem;
+  color: $forest;
+  text-align: left;
+  border: 1px solid $line !important;
+  border-radius: 1rem;
+  transition: transform 0.15s;
+
+  &:hover {
+    background-color: rgba($mint, 0.45);
+    transform: translateY(-2px);
+  }
+
+  strong {
+    @include text(base);
+  }
+
+  span:not(.genre-card__dot) {
+    @include text(sm);
+    color: $muted-2;
+  }
+}
+
+.reco-list {
+  display: grid;
+  gap: 1.5rem;
+
+  @include media-breakpoint-up(md) {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+}
+
+.reco {
+  display: flex;
+  gap: 1.25rem;
+
+  .cover {
+    flex-shrink: 0;
+    width: 6rem;
+  }
+
+  p {
+    margin-top: 0.25rem;
+    @include text(sm);
+    color: $muted-2;
+  }
+
+  &__title {
+    @include heading(lg);
+
+    &:hover { text-decoration: underline; }
+  }
+
+  &__numbers {
+    font-weight: 500;
+    color: $forest !important;
+  }
+
+  .btn-sm {
+    min-height: 2.25rem;
+    padding: 0.375rem 0.875rem;
+    @include text(xs);
+  }
+}
+
+// ---------------------------------------------------------------- o datech
+
+.pipeline {
+  display: grid;
+  gap: 1.25rem;
+
+  @include media-breakpoint-up(md) {
+    grid-template-columns: repeat(5, minmax(0, 1fr));
+  }
+
+  li {
+    padding: 1.25rem;
+    background-color: rgba($mint, 0.35);
+    border-radius: 1rem;
+  }
+
+  &__num {
+    @include icon-box(2rem, 50%);
+    margin-bottom: 0.75rem;
+    font-weight: 600;
+    background-color: #fff;
+  }
+
+  h3 {
+    @include heading(base);
+  }
+
+  p {
+    margin-top: 0.5rem;
+    @include text(xs, 1.6);
+    color: $muted;
+  }
+}
+
+// pozvánka na úvodní stránce
+.data-teaser-wrap {
+  padding-bottom: 3.5rem;
+}
+
+.data-teaser {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 1.25rem;
+  align-items: center;
+  padding: 1.5rem;
+  color: inherit;
+  background-color: rgba($lilac, 0.3);
+  border-radius: 1.5rem;
+
+  @include media-breakpoint-up(md) {
+    flex-wrap: nowrap;
+    padding: 1.75rem 2rem;
+  }
+
+  &__icon {
+    @include icon-box(3.5rem);
+  }
+
+  &__text {
+    flex: 1 1 18rem;
+
+    strong {
+      display: block;
+      @include heading(xl);
+    }
+
+    span {
+      display: block;
+      margin-top: 0.25rem;
+      @include text(sm, 1.5rem);
+      color: $muted;
+    }
+  }
+}

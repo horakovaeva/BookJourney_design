@@ -1,0 +1,98 @@
+.btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 0.5rem;
+  min-height: 2.75rem;
+
+  &:hover:not(:disabled) {
+    transform: translateY(-2px);
+  }
+
+  &:disabled {
+    cursor: default;
+  }
+}
+
+@mixin btn-flat($bg, $color: $forest) {
+  --bs-btn-bg: #{$bg};
+  --bs-btn-color: #{$color};
+  --bs-btn-hover-bg: #{$bg};
+  --bs-btn-hover-color: #{$color};
+  --bs-btn-active-bg: #{$bg};
+  --bs-btn-active-color: #{$color};
+  --bs-btn-disabled-bg: #{$bg};
+  --bs-btn-disabled-color: #{$color};
+}
+
+.btn-sun {
+  @include btn-flat($sun);
+}
+
+.btn-forest {
+  @include btn-flat($forest, $cream);
+}
+
+.btn-plain {
+  @include btn-flat(transparent);
+}
+
+.btn-outline {
+  @include btn-flat(transparent);
+  --bs-btn-border-width: 1px;
+  --bs-btn-border-color: #{rgba($forest, 0.25)};
+  --bs-btn-hover-border-color: #{rgba($forest, 0.25)};
+  --bs-btn-active-border-color: #{rgba($forest, 0.25)};
+
+  &.btn-outline-strong {
+    --bs-btn-border-color: #{rgba($forest, 0.3)};
+    --bs-btn-hover-border-color: #{rgba($forest, 0.3)};
+  }
+
+  &.btn-outline-soft {
+    --bs-btn-border-color: #{rgba($forest, 0.2)};
+    --bs-btn-hover-border-color: #{rgba($forest, 0.2)};
+  }
+}
+
+// kulaté ikonové tlačítko 44 × 44
+.icon-btn {
+  position: relative;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: 2.75rem;
+  height: 2.75rem;
+  border-radius: 50%;
+  color: $forest;
+
+  &:hover {
+    background-color: $mint;
+  }
+}
+
+.text-link {
+  min-height: 2.75rem;
+  @include text(sm);
+  color: $forest;
+  text-align: left;
+  text-decoration: underline;
+}
+
+.more-link {
+  display: flex;
+  align-items: center;
+  gap: 0.5rem;
+  min-height: 2.75rem;
+  @include text(sm);
+  font-weight: 600;
+  color: $forest;
+
+  &:hover {
+    text-decoration: underline;
+  }
+}
+
+.btn {
+  --bs-btn-focus-box-shadow: 0 0 0 4px #fff, 0 0 0 6px #{$forest};
+}
