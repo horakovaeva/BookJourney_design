@@ -1,6 +1,5 @@
 import { defineConfig } from 'vite';
 import react from '@vitejs/plugin-react';
-base: '/BookJourney_design/'
 
 export default defineConfig({
   base: './',
