@@ -198,6 +198,11 @@
     flex-wrap: wrap;
     gap: 1.25rem;
 
+    // na úzkých mobilech (pod 390 px) by se čtvrtý odkaz zalomil
+    @media (max-width: 389.98px) {
+      gap: 0.75rem;
+    }
+
     @include media-breakpoint-up(md) {
       gap: 2.25rem;
     }
